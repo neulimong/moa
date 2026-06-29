@@ -448,7 +448,7 @@ function FixedTimeline({ timeline, onSetupClick }: { timeline: TimelineItem[], o
           <p className="text-gray-500 mb-4 text-sm font-medium">등록된 일정이 없어요.</p>
           <button
             onClick={onSetupClick}
-            className="w-full py-3.5 text-sm font-semibold bg-brand-light text-brand-dark rounded-xl hover:opacity-80 transition-opacity"
+            className="w-full py-3.5 text-sm font-medium bg-brand-light text-brand-dark rounded-xl hover:opacity-80 transition-opacity"
           >
             고정지출 등록하기
           </button>
