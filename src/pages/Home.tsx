@@ -380,7 +380,7 @@ function FinanceStructureCard({
           {variableBudget === 0 ? (
             <button 
               onClick={() => navigate('/savings', { state: { tab: '재정구조', scrollTo: 'variable-budgets-card' } })} 
-              className="text-[14px] font-bold text-brand hover:text-brand-dark transition-colors tracking-tight shrink-0"
+              className="text-[14px] font-medium text-brand hover:text-brand-dark transition-colors tracking-tight shrink-0"
             >
               생활비 예산을 설정해주세요 ➔
             </button>
