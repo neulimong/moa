@@ -184,6 +184,7 @@ export default function Expense() {
     const { data, error } = await supabase.from('expenses').insert(newItem).select().single()
     if (error) {
       console.error('Supabase insert error:', error)
+      alert(`[DB 에러 확인용]\n메시지: ${error.message}\n상세: ${error.details}\n힌트: ${error.hint}`)
       showToastMessage('저장 중 오류가 발생했습니다.')
       setIsSubmitting(false)
       return
@@ -446,10 +447,10 @@ export default function Expense() {
           <div className="px-4 mb-3">
             <div className="bg-white rounded-2xl px-4 py-3.5 shadow-card flex justify-between items-center text-[13px] font-medium text-gray-500">
               <span>생활비 예산 <span className="text-gray-900">{formatKRW(variableBudget)}</span></span>
-              <span>사용 <span className="text-gray-900">{formatKRW(result.totalVariableSpent)}</span></span>
+              <span>사용 <span className="text-red-400">{formatKRW(result.totalVariableSpent)}</span></span>
               <span>
                 {result.isOverBudget ? '초과 ' : '잔액 '}
-                <span className="text-gray-900">{formatKRW(Math.abs(result.variableRemaining))}</span>
+                <span className={result.isOverBudget ? "text-red-400" : "text-blue-500"}>{formatKRW(Math.abs(result.variableRemaining))}</span>
               </span>
             </div>
           </div>
@@ -575,7 +576,7 @@ export default function Expense() {
                           <span className={`text-xs px-1.5 py-0.5 rounded-full font-medium ${getCatBg(item.category)}`}>
                             {item.category}
                           </span>
-                          <span className="text-sm text-gray-700">{item.memo || '내역 없음'}</span>
+                          {item.memo && <span className="text-sm text-gray-700">{item.memo}</span>}
                         </div>
                         <div className="flex items-center gap-2">
                           <span className="text-sm font-medium text-gray-900 tabular-nums">{formatKRW(item.amount)}</span>

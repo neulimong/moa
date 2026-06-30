@@ -109,7 +109,7 @@ export default function AmountBottomSheet({
         <p className="text-[13px] text-gray-500 mb-4 whitespace-pre-line leading-relaxed">{description}</p>
       )}
       {/* 금액 표시 영역 */}
-      <div className="mb-6 flex flex-col items-end gap-1.5">
+      <div className="mb-3 flex flex-col items-end gap-1.5">
         <div className="w-full bg-gray-50 border border-gray-200 rounded-xl p-4 flex justify-between items-center">
           <div className="flex-1 text-right text-2xl font-bold text-gray-900 overflow-hidden text-ellipsis whitespace-nowrap">
             {amount.toLocaleString('ko-KR')} <span className="text-lg text-gray-500 font-medium ml-1">원</span>
@@ -135,7 +135,7 @@ export default function AmountBottomSheet({
       </div>
 
       {/* 빠른 추가 버튼 */}
-      <div className="grid grid-cols-5 gap-2 mb-6">
+      <div className="grid grid-cols-5 gap-2 mb-3">
         <button onClick={() => handleQuickAdd(10000)} className="py-2 bg-gray-100 hover:bg-gray-200 rounded-lg text-sm font-medium text-gray-700 transition-colors">+1만</button>
         <button onClick={() => handleQuickAdd(50000)} className="py-2 bg-gray-100 hover:bg-gray-200 rounded-lg text-sm font-medium text-gray-700 transition-colors">+5만</button>
         <button onClick={() => handleQuickAdd(100000)} className="py-2 bg-gray-100 hover:bg-gray-200 rounded-lg text-sm font-medium text-gray-700 transition-colors">+10만</button>
@@ -149,7 +149,7 @@ export default function AmountBottomSheet({
           <button 
             key={num} 
             onClick={() => handleNumberClick(num)}
-            className="py-3 text-2xl font-medium text-gray-800 active:bg-gray-100 rounded-xl transition-colors"
+            className="py-2.5 text-2xl font-medium text-gray-800 active:bg-gray-100 rounded-xl transition-colors"
           >
             {num}
           </button>
@@ -157,19 +157,19 @@ export default function AmountBottomSheet({
         {/* 00버튼/0버튼/지우기 */}
         <button 
           onClick={handleDoubleZeroClick}
-          className="py-3 text-2xl font-medium text-gray-800 active:bg-gray-100 rounded-xl transition-colors"
+          className="py-2.5 text-2xl font-medium text-gray-800 active:bg-gray-100 rounded-xl transition-colors"
         >
           00
         </button>
         <button 
           onClick={() => handleNumberClick(0)}
-          className="py-3 text-2xl font-medium text-gray-800 active:bg-gray-100 rounded-xl transition-colors"
+          className="py-2.5 text-2xl font-medium text-gray-800 active:bg-gray-100 rounded-xl transition-colors"
         >
           0
         </button>
         <button 
           onClick={handleBackspace}
-          className="py-3 text-gray-500 active:bg-gray-100 rounded-xl transition-colors flex items-center justify-center"
+          className="py-2.5 text-gray-500 active:bg-gray-100 rounded-xl transition-colors flex items-center justify-center"
         >
           <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2M3 12l6.414 6.414a2 2 0 001.414.586H19a2 2 0 002-2V7a2 2 0 00-2-2h-8.172a2 2 0 00-1.414.586L3 12z" />

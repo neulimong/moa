@@ -16,14 +16,14 @@ export function DayPickerBottomSheet({
   isOpen,
   onClose,
   onConfirm,
-  initialDay = 0,
+  initialDay = 15,
   title = "매월 이체희망일 선택",
   subtitle = "매월 이체일"
 }: DayPickerBottomSheetProps) {
-  const [day, setDay] = useState(initialDay || 0)
+  const [day, setDay] = useState(initialDay)
 
   useEffect(() => {
-    if (isOpen) setDay(initialDay || 0)
+    if (isOpen) setDay(initialDay)
   }, [isOpen, initialDay])
 
   const dayOptions: WheelOption[] = [

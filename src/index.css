@@ -52,7 +52,7 @@
 
 @layer base {
   html {
-    overflow-y: scroll;
+    /* Removed overflow-y: scroll to avoid forced scrollbar */
   }
 
   body {
@@ -63,4 +63,31 @@
   }
 
   .tabular { font-variant-numeric: tabular-nums; }
+}
+
+@keyframes heartbeat {
+  0%, 100% {
+    transform: scale(1);
+  }
+  10%, 30% {
+    transform: scale(1.04);
+  }
+  20% {
+    transform: scale(1);
+  }
+}
+
+@layer utilities {
+  .animate-heartbeat {
+    animation: heartbeat 2s ease-in-out infinite;
+  }
+  
+  /* 스크롤바 숨기기 (기능은 유지) */
+  .scrollbar-hide {
+    -ms-overflow-style: none; /* IE, Edge */
+    scrollbar-width: none; /* Firefox */
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, Opera */
+  }
 }

@@ -228,6 +228,9 @@ export default function FinanceStructure() {
       localStorage.setItem('transfer_plans', JSON.stringify(localLinks))
     }
 
+    // 임시 로컬 저장소 값 가져오기 (Supabase 연결 전 UI 테스트용)
+    const localRecurring = JSON.parse(localStorage.getItem('tempRecurringItems') || '{}')
+
     const mapAccountToItem = (a: any) => {
       let durationMode: '1' | '3' | '5' | 'none' | 'custom' | null = null
       let customDuration: number | '' = ''
@@ -258,6 +261,7 @@ export default function FinanceStructure() {
         start_date: a.start_date || getTodayStr(),
         durationMode,
         customDuration,
+        is_recurring: localRecurring[a.id] ?? a.is_recurring ?? false,
       }
     }
 
@@ -269,16 +273,13 @@ export default function FinanceStructure() {
       .filter(a => a.type === 'emergency')
       .map(mapAccountToItem)
 
-    // 임시 로컬 저장소 값 가져오기 (Supabase 연결 전 UI 테스트용)
-    const localRecurring = JSON.parse(localStorage.getItem('tempRecurringItems') || '{}')
-
     // linked_account_id to account label
     const mapItems = (items: any[]) => items.map(item => {
       const linkedAcc = item.linked_account_id ? accs.find(a => a.id === item.linked_account_id) : null
       return {
         ...item,
         account: localLinks[item.id] || (linkedAcc ? formatAccountName(linkedAcc) : (item.account || '')),
-        is_recurring: item.is_recurring ?? localRecurring[item.id] ?? false
+        is_recurring: localRecurring[item.id] ?? item.is_recurring ?? false
       }
     })
 
@@ -557,14 +558,24 @@ export default function FinanceStructure() {
     const accId = (accounts.find(a => formatAccountName(a) === itemAccount)?.id) || null
 
     try {
+      let savedItemId = itemEditId
+
       if (itemCategory === 'incomes') {
         const payload = { user_id: user.id, year, month, name: finalItemName, amount: numAmount, day_of_month: itemDay, linked_account_id: accId }
-        if (itemEditId) await supabase.from('income_items').update(payload).eq('id', itemEditId)
-        else await supabase.from('income_items').insert(payload)
+        if (itemEditId) {
+          await supabase.from('income_items').update(payload).eq('id', itemEditId)
+        } else {
+          const res = await supabase.from('income_items').insert(payload).select().single()
+          if (res.data) savedItemId = res.data.id
+        }
       } else if (itemCategory === 'fixedExpenses') {
         const payload = { user_id: user.id, year, month, name: finalItemName, amount: numAmount, day_of_month: itemDay, linked_account_id: accId }
-        if (itemEditId) await supabase.from('fixed_expenses').update(payload).eq('id', itemEditId)
-        else await supabase.from('fixed_expenses').insert(payload)
+        if (itemEditId) {
+          await supabase.from('fixed_expenses').update(payload).eq('id', itemEditId)
+        } else {
+          const res = await supabase.from('fixed_expenses').insert(payload).select().single()
+          if (res.data) savedItemId = res.data.id
+        }
       } else if (itemCategory === 'variableBudgets') {
         const payload = { user_id: user.id, year, month, name: finalItemName, amount: numAmount, linked_account_id: accId }
         if (itemEditId) await supabase.from('variable_budgets').update(payload).eq('id', itemEditId)
@@ -577,12 +588,13 @@ export default function FinanceStructure() {
           await supabase.from('accounts').update(payload).eq('id', itemEditId)
         } else {
           const res = await supabase.from('accounts').insert(payload).select().single()
+          if (res.data) savedItemId = res.data.id
         }
       }
       
       // Supabase 연결 전 UI 테스트를 위한 로컬 저장
       if (itemCategory !== 'variableBudgets') {
-        const targetId = itemEditId || 'temp_' + Date.now() // insert 시에는 id를 못 가져오니 임시로
+        const targetId = savedItemId || 'temp_' + Date.now()
         const localRecurring = JSON.parse(localStorage.getItem('tempRecurringItems') || '{}')
         localRecurring[targetId] = itemIsRecurring
         localStorage.setItem('tempRecurringItems', JSON.stringify(localRecurring))
@@ -813,7 +825,7 @@ export default function FinanceStructure() {
       <div id={cardId} className="bg-white rounded-2xl overflow-hidden shadow-card">
         <div className="flex justify-between items-center px-4 py-[13px] border-b border-gray-100">
           <span className="text-[14px] font-bold tracking-wide text-gray-800 flex items-center gap-1.5">
-            {title === '수입' && <span className="w-2.5 h-2.5 rounded-full bg-brand"></span>}
+            {title === '수입' && <span className="w-2.5 h-2.5 rounded-full bg-blue-800"></span>}
             {title === '저축' && <span className="w-2.5 h-2.5 rounded-full bg-blue-600"></span>}
             {title === '고정지출' && <span className="w-2.5 h-2.5 rounded-full bg-blue-400"></span>}
             {title === '생활비' && <span className="w-2.5 h-2.5 rounded-full bg-blue-200"></span>}
@@ -1008,13 +1020,13 @@ export default function FinanceStructure() {
                   {/* 수입 */}
                   <div className="flex flex-col gap-1.5">
                     <div className="flex justify-between items-end">
-                      <div className="flex items-center gap-1.5 text-[11px] text-gray-700 font-medium">
+                      <div className="flex items-center gap-1.5 text-[12px] text-gray-700 font-medium">
                         <span className="w-2 h-2 rounded-full bg-blue-800" />
                         수입
                       </div>
                       <div className="flex items-end gap-1.5">
-                        <span className="text-[10px] text-gray-400">100%</span>
-                        <span className="text-[12px] font-bold text-gray-800 tabular-nums">{totalIncome.toLocaleString()}원</span>
+                        <span className="text-[11px] text-gray-400">100%</span>
+                        <span className="text-[13px] font-bold text-gray-800 tabular-nums">{totalIncome.toLocaleString()}원</span>
                       </div>
                     </div>
                     <div className="h-1.5 bg-gray-100 rounded-full overflow-hidden w-full">
@@ -1024,13 +1036,13 @@ export default function FinanceStructure() {
                   {/* 저축 */ }
                   <div className="flex flex-col gap-1.5">
                     <div className="flex justify-between items-end">
-                      <div className="flex items-center gap-1.5 text-[11px] text-gray-700 font-medium">
+                      <div className="flex items-center gap-1.5 text-[12px] text-gray-700 font-medium">
                         <span className="w-2 h-2 rounded-full bg-blue-600" />
                         저축
                       </div>
                       <div className="flex items-end gap-1.5">
-                        <span className="text-[10px] text-gray-400">{pSav}%</span>
-                        <span className="text-[12px] font-bold text-gray-800 tabular-nums">{totalSavings.toLocaleString()}원</span>
+                        <span className="text-[11px] text-gray-400">{pSav}%</span>
+                        <span className="text-[13px] font-bold text-gray-800 tabular-nums">{totalSavings.toLocaleString()}원</span>
                       </div>
                     </div>
                     <div className="h-1.5 bg-gray-100 rounded-full overflow-hidden w-full">
@@ -1040,13 +1052,13 @@ export default function FinanceStructure() {
                   {/* 고정지출 */}
                   <div className="flex flex-col gap-1.5">
                     <div className="flex justify-between items-end">
-                      <div className="flex items-center gap-1.5 text-[11px] text-gray-700 font-medium">
+                      <div className="flex items-center gap-1.5 text-[12px] text-gray-700 font-medium">
                         <span className="w-2 h-2 rounded-full bg-blue-400" />
                         고정지출
                       </div>
                       <div className="flex items-end gap-1.5">
-                        <span className="text-[10px] text-gray-400">{pFix}%</span>
-                        <span className="text-[12px] font-bold text-gray-800 tabular-nums">{totalFixed.toLocaleString()}원</span>
+                        <span className="text-[11px] text-gray-400">{pFix}%</span>
+                        <span className="text-[13px] font-bold text-gray-800 tabular-nums">{totalFixed.toLocaleString()}원</span>
                       </div>
                     </div>
                     <div className="h-1.5 bg-gray-100 rounded-full overflow-hidden w-full">
@@ -1056,13 +1068,13 @@ export default function FinanceStructure() {
                   {/* 생활비 */}
                   <div className="flex flex-col gap-1.5">
                     <div className="flex justify-between items-end">
-                      <div className="flex items-center gap-1.5 text-[11px] text-gray-700 font-medium">
+                      <div className="flex items-center gap-1.5 text-[12px] text-gray-700 font-medium">
                         <span className="w-2 h-2 rounded-full bg-blue-200" />
                         생활비
                       </div>
                       <div className="flex items-end gap-1.5">
-                        <span className="text-[10px] text-gray-400">{pLiv}%</span>
-                        <span className="text-[12px] font-bold text-gray-800 tabular-nums">{totalVariable.toLocaleString()}원</span>
+                        <span className="text-[11px] text-gray-400">{pLiv}%</span>
+                        <span className="text-[13px] font-bold text-gray-800 tabular-nums">{totalVariable.toLocaleString()}원</span>
                       </div>
                     </div>
                     <div className="h-1.5 bg-gray-100 rounded-full overflow-hidden w-full">
@@ -1072,13 +1084,13 @@ export default function FinanceStructure() {
                   {/* 남은 돈 */}
                   <div className="flex flex-col gap-1.5">
                     <div className="flex justify-between items-end">
-                      <div className="flex items-center gap-1.5 text-[11px] text-gray-700 font-medium">
+                      <div className="flex items-center gap-1.5 text-[12px] text-gray-700 font-medium">
                         <span className="w-2 h-2 rounded-full bg-gray-200" />
                         남은 돈
                       </div>
                       <div className="flex items-end gap-1.5">
-                        <span className="text-[10px] text-gray-400">{pRem}%</span>
-                        <span className="text-[12px] font-bold text-gray-800 tabular-nums">{rem.toLocaleString()}원</span>
+                        <span className="text-[11px] text-gray-400">{pRem}%</span>
+                        <span className="text-[13px] font-bold text-gray-800 tabular-nums">{rem.toLocaleString()}원</span>
                       </div>
                     </div>
                     <div className="h-1.5 bg-gray-100 rounded-full overflow-hidden w-full">

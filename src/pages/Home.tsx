@@ -184,8 +184,8 @@ export default function Home() {
           onClick={() => navigate('/savings', { state: { tab: '재정구조' } })}
         >
           <div className="absolute top-4 -right-4 w-28 h-28 bg-cyan-100/70 blur-2xl rounded-full pointer-events-none transition-transform group-hover:scale-110"></div>
-          <span className="text-[14px] font-bold text-gray-800 leading-snug z-10 relative">내 재정 구조<br/>확인하기</span>
-          <img src={FinanceImg} alt="" className="absolute bottom-1 right-5 w-20 h-20 opacity-30 object-contain pointer-events-none" />
+          <span className="text-[15px] font-bold text-gray-800 leading-snug z-10 relative">내 재정 구조<br/>확인하기</span>
+          <img src={FinanceImg} alt="" className="absolute bottom-[2px] right-[6px] w-20 h-20 opacity-30 object-contain pointer-events-none" />
         </button>
 
         <button 
@@ -193,7 +193,7 @@ export default function Home() {
           onClick={() => navigate('/savings', { state: { tab: '이체 플랜' } })}
         >
           <div className="absolute top-4 -right-4 w-28 h-28 bg-cyan-100/70 blur-2xl rounded-full pointer-events-none transition-transform group-hover:scale-110"></div>
-          <span className="text-[14px] font-bold text-gray-800 leading-snug z-10 relative">내 이체 플랜<br/>확인하기</span>
+          <span className="text-[15px] font-bold text-gray-800 leading-snug z-10 relative">내 이체 플랜<br/>확인하기</span>
           <img src={TransferImg} alt="" className="absolute -bottom-3 -right-2 w-24 h-24 opacity-30 object-contain pointer-events-none -scale-x-100" />
         </button>
       </div>
@@ -285,8 +285,16 @@ function MainSavingsCard({
           {nickname}의 {month}월 저축현황
         </p>
         
-        <div className="flex items-center justify-center mt-1 mb-1.5">
-          <span className="text-[24px] drop-shadow-sm -mr-0.5 relative bottom-[1px]">🪙</span>
+        <div className="flex items-center justify-center mt-1 mb-1.5 gap-1.5">
+          <svg className="w-7 h-7 drop-shadow-sm relative bottom-[1px]" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="18" cy="18" r="16" fill="#FBBF24" stroke="#D97706" strokeWidth="2" />
+            <circle cx="18" cy="18" r="11" fill="#FCD34D" stroke="#D97706" strokeWidth="1" />
+            <rect x="13.5" y="11" width="9" height="2" fill="#D97706" rx="0.5" />
+            <rect x="13.5" y="23" width="9" height="2" fill="#D97706" rx="0.5" />
+            <rect x="14.5" y="13" width="1.5" height="10" fill="#D97706" />
+            <rect x="17.25" y="13" width="1.5" height="10" fill="#D97706" />
+            <rect x="20" y="13" width="1.5" height="10" fill="#D97706" />
+          </svg>
           <div className="flex items-baseline">
             <p className="text-[32px] font-bold tracking-tight text-white leading-none drop-shadow-sm">
               {totalSaving.toLocaleString()}
@@ -349,13 +357,13 @@ function FinanceStructureCard({
         <div className="flex justify-between items-center">
           <div className="flex flex-col">
             <p className="text-[12px] text-gray-500 font-medium mb-0.5 tracking-wide">이번 달 수입</p>
-            <p className="text-[19px] font-bold text-gray-900 tracking-tight leading-none">
+            <p className="text-[19px] font-semibold text-gray-900 tracking-tight leading-none">
               {totalIncome.toLocaleString()}원
             </p>
           </div>
           <button
             onClick={onSetupClick}
-            className="px-3 py-1.5 text-[12px] font-bold bg-slate-100 text-slate-500 rounded-lg hover:bg-slate-200 active:scale-95 transition-all shrink-0"
+            className="px-3 py-1.5 text-[12px] font-semibold bg-slate-100 text-slate-500 rounded-lg hover:bg-slate-200 active:scale-95 transition-all shrink-0"
           >
             +수입 추가
           </button>
@@ -369,10 +377,10 @@ function FinanceStructureCard({
             <p className="text-[12px] text-gray-500 font-medium mb-0.5 tracking-wide">남은 생활비</p>
             {variableBudget > 0 && (
               <div className="flex items-baseline gap-0.5 mt-0.5">
-                <p className="text-[19px] font-bold text-gray-900 tracking-tight leading-none">
+                <p className="text-[19px] font-semibold text-gray-900 tracking-tight leading-none">
                   {(variableBudget - totalVariableSpent).toLocaleString()}원
                 </p>
-                <span className="text-[13px] text-gray-400 font-medium relative bottom-[1px]">/{variableBudget.toLocaleString()}원</span>
+                <span className="text-[12px] text-gray-400 font-medium relative bottom-[1px]">/ {variableBudget.toLocaleString()}원</span>
               </div>
             )}
           </div>
@@ -387,7 +395,7 @@ function FinanceStructureCard({
           ) : (
             <button
               onClick={onExpenseClick}
-              className="px-3 py-1.5 text-[12px] font-bold bg-slate-100 text-slate-500 rounded-lg hover:bg-slate-200 active:scale-95 transition-all shrink-0"
+              className="px-3 py-1.5 text-[12px] font-semibold bg-slate-100 text-slate-500 rounded-lg hover:bg-slate-200 active:scale-95 transition-all shrink-0"
             >
               +지출 입력
             </button>
@@ -440,7 +448,7 @@ function FixedTimeline({ timeline, onSetupClick }: { timeline: TimelineItem[], o
 
   if (timeline.length === 0) {
     return (
-      <div className="bg-white rounded-2xl p-4 shadow-card">
+      <div className="bg-white rounded-2xl p-5 shadow-card">
         <div className="flex items-center justify-between mb-4">
           <p className="text-[12px] text-gray-500 font-medium tracking-wide">고정 지출 타임라인</p>
         </div>
@@ -457,64 +465,50 @@ function FixedTimeline({ timeline, onSetupClick }: { timeline: TimelineItem[], o
     )
   }
 
-  const pastCount    = timeline.filter(t => t.isPast).length
-  const visibleItems = showAll ? timeline : timeline.filter(t => !t.isPast)
-
-  if (visibleItems.length === 0 && !showAll) {
-    return (
-      <div className="bg-white rounded-2xl p-4 shadow-card">
-        <div className="flex items-center justify-between mb-1">
-          <p className="text-[12px] text-gray-500 font-medium tracking-wide">고정 지출 타임라인</p>
-          {pastCount > 0 && (
-            <button onClick={() => setShowAll(true)} className="text-xs text-gray-400 hover:text-gray-600">
-              지난 항목 {pastCount}개 보기 ↓
-            </button>
-          )}
-        </div>
-        <p className="text-xs text-gray-400">이번 달 남은 고정 지출이 없어요</p>
-      </div>
-    )
-  }
+  const visibleTimeline = showAll ? timeline : timeline.filter(t => !t.isPast)
 
   return (
-    <div className="bg-white rounded-2xl p-4 shadow-card">
-      <div className="flex items-center justify-between mb-3">
+    <div className="bg-white rounded-2xl p-5 shadow-card">
+      <div 
+        className="flex items-center justify-between mb-3 cursor-pointer select-none"
+        onClick={() => setShowAll(!showAll)}
+      >
         <p className="text-[12px] text-gray-500 font-medium tracking-wide">고정 지출 타임라인</p>
-        {pastCount > 0 && (
-          <button
-            onClick={() => setShowAll(v => !v)}
-            className="text-xs text-gray-400 hover:text-gray-600 transition-colors"
-          >
-            {showAll ? '접기 ↑' : `지난 항목 ${pastCount}개 보기 ↓`}
-          </button>
-        )}
+        <svg 
+          className={`w-4 h-4 text-gray-400 transition-transform duration-300 ${showAll ? 'rotate-180' : ''}`} 
+          fill="none" stroke="currentColor" viewBox="0 0 24 24"
+        >
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+        </svg>
       </div>
 
-      <div className="flex flex-col gap-1">
-        {visibleItems.map(item => (
-          <div
-            key={item.id}
-            className={`flex justify-between items-center rounded-xl px-3 py-2.5 transition-opacity ${
-              item.isNext ? 'bg-blue-50' : item.isPast ? 'opacity-35' : ''
-            }`}
-          >
-            <div className="flex items-center gap-2">
-              <span className={`text-xs w-8 tabular-nums ${item.isNext ? 'text-gray-900 font-bold' : 'text-gray-400'}`}>
-                {item.day_of_month}일
+      {visibleTimeline.length > 0 && (
+        <div className="flex flex-col gap-1.5 -mx-3 mt-1">
+          {visibleTimeline.map(item => (
+            <div
+              key={item.id}
+              className={`flex justify-between items-center rounded-xl px-3 py-3 transition-opacity ${
+                item.isNext ? 'bg-blue-50' : item.isPast ? 'opacity-35' : ''
+              }`}
+            >
+              <div className="flex items-center gap-3">
+                <span className={`text-[13px] w-8 tabular-nums tracking-tight font-medium`} style={item.isNext ? { color: '#2752C8' } : { color: '#9CA3AF' }}>
+                  {item.day_of_month}일
+                </span>
+                <span className={`text-sm font-medium`} style={item.isNext ? { color: '#1E3A8A' } : { color: '#374151' }}>
+                  {item.name}
+                </span>
+                {item.account && (
+                  <span className="text-xs text-gray-400 hidden sm:inline">{item.account}</span>
+                )}
+              </div>
+              <span className={`text-sm tabular-nums font-medium`} style={item.isNext ? { color: '#1E3A8A' } : { color: '#4B5563' }}>
+                {formatKRW(item.amount)}
               </span>
-              <span className={`text-sm ${item.isNext ? 'text-gray-900 font-bold' : 'text-gray-700'}`}>
-                {item.name}
-              </span>
-              {item.account && (
-                <span className="text-xs text-gray-400 hidden sm:inline">{item.account}</span>
-              )}
             </div>
-            <span className={`text-sm tabular-nums ${item.isNext ? 'text-gray-900 font-bold' : 'text-gray-600'}`}>
-              {formatKRW(item.amount)}
-            </span>
-          </div>
-        ))}
-      </div>
+          ))}
+        </div>
+      )}
     </div>
   )
 }

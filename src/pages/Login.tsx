@@ -26,13 +26,13 @@ export default function Login() {
   }
 
   return (
-    <div className="flex flex-col min-h-screen max-w-md mx-auto bg-gradient-to-b from-[#b2e5ff] via-[#f4fbff] to-white">
+    <div className="flex flex-col h-[100dvh] overflow-hidden max-w-md mx-auto bg-gradient-to-b from-[#b2e5ff] via-[#f4fbff] to-white scrollbar-hide">
       {/* 3D Illustration & Text Area */}
       <div className="flex-1 flex flex-col justify-center items-center px-6 pt-12 pb-6">
         <img 
           src="/moneymany.png" 
           alt="Wallet and Coins" 
-          className="w-80 h-80 object-contain animate-in zoom-in-95 duration-1000 mb-6"
+          className="w-full max-w-[280px] max-h-[35vh] object-contain animate-in zoom-in-95 duration-1000 mb-6"
         />
         
         <div className="flex flex-col items-center">
